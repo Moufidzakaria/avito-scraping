@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: avito-backend-deployment
+  labels:
+    app: avito-backend
+namespace: default
+spec:
+  replicas: 2 # كيشغل جوج ديال الـ Pods ف نفس الوقت لضمان عدم توقف السيرفر
+  selector:
+    matchLabels:
+      app: avito-backend
+  template:
+    metadata:
+      labels:
+        app: avito-backend
+    spec:
+      containers:
+      - name: backend-api
+        image: zakariamoufid/avito-backend:latest # بدلها بالـ DockerHub Username ديالك فاش تـبوشي الـ Image
+        ports:
+        - containerPort: 5000
+        env:
+        - name: PORT
+          value: "5000"
+        - name: NODE_ENV
+          value: "production"
+        - name: APIFY_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: apify-secrets
+              key: apify-token
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: avito-backend-service
+namespace: default
+spec:
+  type: LoadBalancer # كيعطيك IP خارجي باش الـ Dashboard يقدر يهضر معاه ف الـ Production
+  ports:
+  - port: 5000
+    targetPort: 5000
+  selector:
+    app: avito-backend

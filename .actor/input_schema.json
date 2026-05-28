@@ -1,0 +1,22 @@
+{
+  "title": "Avito Vehicles Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Number of pages to scrape from Avito",
+      "default": 22,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "headless": {
+      "title": "Headless Mode",
+      "type": "boolean",
+      "description": "Run browser in headless mode (true = no UI)",
+      "default": true
+    }
+  },
+  "required": []
+}

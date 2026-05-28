@@ -1,0 +1,57 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Avito Vehicle Dataset Item",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Listing Title",
+      "description": "The title of the vehicle listing on Avito.",
+      "template": "string"
+    },
+
+    "price": {
+      "type": "string",
+      "title": "Price",
+      "description": "The price of the vehicle (e.g., 199 000 DH).",
+      "template": "string"
+    },
+
+    "image": {
+      "type": "string",
+      "title": "Image URL",
+      "description": "The direct URL of the main listing image.",
+      "template": "image"
+    },
+
+    "link": {
+      "type": "string",
+      "title": "Listing URL",
+      "description": "The full direct link to the Avito listing page.",
+      "template": "link"
+    },
+
+    "scrapedAt": {
+      "type": "string",
+      "title": "Scraped At",
+      "description": "The date and time when this data was extracted.",
+      "template": "string"
+    }
+  },
+
+  "required": [
+    "title",
+    "link",
+    "scrapedAt"
+  ],
+
+  "meta": {
+    "columns": [
+      "title",
+      "price",
+      "link",
+      "image",
+      "scrapedAt"
+    ]
+  }
+}
